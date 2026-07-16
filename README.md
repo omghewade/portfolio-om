@@ -1,12 +1,5 @@
-# 🚀 Akash Malhotra — 3D Portfolio
+#  3D Portfolio
 
-Interactive 3D developer portfolio with a keyboard where every keycap is a skill. Built with Next.js, React, TypeScript, GSAP, and Motion.
-
-Forked from [Naresh Khatri's 3d-portfolio](https://github.com/Naresh-Khatri/3d-portfolio) template and customized for [Akash Malhotra](https://github.com/akashrmalhotra).
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/akashrmalhotra/3d-portfolio-next)
-
-![Portfolio Preview](./public/assets/projects-screenshots/callhq/callhq.png)
 
 ## ✨ Features
 
