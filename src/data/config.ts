@@ -1,41 +1,40 @@
 const config = {
-  title: "Akash Malhotra | Co-Founder & Engineer",
+  title: "Om Ghewade | Software Engineer",
   description: {
-    long: "Explore the portfolio of Akash Malhotra — Co-Founder of CallHQ.ai, Broki, and Otoma8. Former Senior Lead Software Engineer at Adobe with 12+ years building AI voice agents, commerce platforms, and scalable products.",
+    long: "Explore the portfolio of Om Ghewade — Aspiring Software Development Engineer with strong foundations in Java, Spring Boot, Azure, and cloud-based solutions. Experienced in building scalable backend applications, REST APIs, and high-performance systems.",
     short:
-      "Portfolio of Akash Malhotra — Co-Founder, engineer, and ex-Adobe tech lead building AI and commerce products.",
+      "Portfolio of Om Ghewade — Software Engineer specializing in Java, Spring Boot, Azure, and cloud-native backend development.",
   },
   keywords: [
-    "Akash Malhotra",
+    "Om Ghewade",
     "portfolio",
-    "CallHQ",
-    "Broki",
-    "Otoma8",
-    "voice AI",
-    "full-stack developer",
-    "co-founder",
-    "Adobe",
-    "React",
-    "Next.js",
-    "TypeScript",
+    "Software Engineer",
+    "Java",
+    "Spring Boot",
+    "Azure",
+    "REST APIs",
+    "Docker",
+    "Kubernetes",
+    "Cloud",
+    "Backend Developer",
   ],
-  author: "Akash Malhotra",
-  email: "contact@broki.in",
-  site: "https://broki.in",
+  author: "Om Ghewade",
+  email: "ghewadeom@gmail.com",
+  site: "https://omghewade.dev",
 
   // for github stars button
-  githubUsername: "akashrmalhotra",
+  githubUsername: "OmGhewade",
   githubRepo: "3d-portfolio-next",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },
   social: {
-    twitter: "https://www.linkedin.com/in/akashrmalhotra",
-    linkedin: "https://www.linkedin.com/in/akashrmalhotra",
-    instagram: "https://www.linkedin.com/in/akashrmalhotra",
-    facebook: "https://www.linkedin.com/in/akashrmalhotra",
-    github: "https://github.com/akashrmalhotra",
+    twitter: "https://github.com/OmGhewade",
+    linkedin: "https://www.linkedin.com/in/om-ghewade-193a94249/",
+    instagram: "https://github.com/OmGhewade",
+    facebook: "https://github.com/OmGhewade",
+    github: "https://github.com/OmGhewade",
   },
 };
 export { config };

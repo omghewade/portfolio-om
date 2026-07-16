@@ -28,21 +28,36 @@ const MaskIcon = ({ src, title }: { src: string; title?: string }) => (
   />
 );
 
-const ProjectsLinks = ({ live }: { live?: string }) => {
-  if (!live || live === "#") return null;
+const ProjectsLinks = ({ live, github }: { live?: string; github?: string }) => {
+  if ((!live || live === "#") && !github) return null;
   return (
     <div className="flex flex-col md:flex-row items-center justify-start gap-3 my-3 mb-8">
-      <Link
-        className="font-mono underline flex gap-2"
-        rel="noopener"
-        target="_new"
-        href={live}
-      >
-        <Button variant={"default"} size={"sm"}>
-          Visit Website
-          <ArrowUpRight className="ml-3 w-5 h-5" />
-        </Button>
-      </Link>
+      {live && live !== "#" && (
+        <Link
+          className="font-mono underline flex gap-2"
+          rel="noopener"
+          target="_new"
+          href={live}
+        >
+          <Button variant={"default"} size={"sm"}>
+            Visit Website
+            <ArrowUpRight className="ml-3 w-5 h-5" />
+          </Button>
+        </Link>
+      )}
+      {github && (
+        <Link
+          className="font-mono underline flex gap-2"
+          rel="noopener"
+          target="_new"
+          href={github}
+        >
+          <Button variant={"outline"} size={"sm"}>
+            View Source
+            <ArrowUpRight className="ml-3 w-5 h-5" />
+          </Button>
+        </Link>
+      )}
     </div>
   );
 };
@@ -62,20 +77,17 @@ const brand = (title: string, file: string): Skill => ({
 });
 
 const PROJECT_SKILLS = {
-  next: brand("Next.js", "nextdotjs-mono.svg"),
-  react: brand("React.js", "react-mono.svg"),
-  ts: brand("TypeScript", "typescript-mono.svg"),
-  tailwind: brand("Tailwind", "tailwind-css-mono.svg"),
-  node: brand("Node.js", "nodedotjs-mono.svg"),
+  java: brand("Java", "nextdotjs-mono.svg"),
+  springboot: brand("Spring Boot", "nextdotjs-mono.svg"),
+  azure: brand("Azure", "cloudflare-mono.svg"),
+  docker: brand("Docker", "docker-mono.svg"),
+  jenkins: brand("Jenkins", "nextdotjs-mono.svg"),
+  kubernetes: brand("Kubernetes", "nextdotjs-mono.svg"),
+  redis: brand("Redis", "redis-mono.svg"),
   python: brand("Python", "python-mono.svg"),
   postgres: brand("PostgreSQL", "postgresql-mono.svg"),
-  mongo: brand("MongoDB", "mongodb-mono.svg"),
-  aiSDK: brand("Vercel AI SDK", "vercel-mono.svg"),
-  anthropic: brand("Anthropic Claude", "anthropic-mono.svg"),
-  mistral: brand("Mistral AI", "mistral-ai-mono.svg"),
-  sockerio: brand("Socket.io", "socketdotio-mono.svg"),
-  docker: brand("Docker", "docker-mono.svg"),
-  aws: brand("AWS", "cloudflare-mono.svg"),
+  powerbi: brand("Power BI", "nextdotjs-mono.svg"),
+  flask: brand("Flask", "nextdotjs-mono.svg"),
 };
 
 export type Project = {
@@ -92,179 +104,103 @@ export type Project = {
 
 const projects: Project[] = [
   {
-    id: "callhq",
-    category: "Voice AI",
-    title: "CallHQ.ai",
-    src: `${BASE_PATH}/callhq/callhq.png`,
-    screenshots: ["callhq.png"],
-    live: "https://callhq.ai",
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [
-        PROJECT_SKILLS.node,
-        PROJECT_SKILLS.python,
-        PROJECT_SKILLS.aiSDK,
-        PROJECT_SKILLS.anthropic,
-      ],
-    },
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono">
-            AI-powered voice agents for sales, customer engagement, and lead
-            generation — natural, human-like phone conversations at scale.
-          </TypographyP>
-          <ProjectsLinks live={this.live} />
-          <SlideShow images={[`${BASE_PATH}/callhq/callhq.png`]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "broki",
-    category: "Marketplace",
-    title: "Broki",
-    src: `${BASE_PATH}/broki/broki.png`,
-    screenshots: ["broki.png"],
-    live: "https://broki.in",
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [
-        PROJECT_SKILLS.node,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.mongo,
-      ],
-    },
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono">
-            One-stop marketplace for food &amp; beverage — cloud kitchens,
-            restaurants, and commercial spaces across Delhi NCR.
-          </TypographyP>
-          <ProjectsLinks live={this.live} />
-          <SlideShow images={[`${BASE_PATH}/broki/broki.png`]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "whatsapp",
-    category: "Messaging",
-    title: "CallHQ WhatsApp",
-    src: `${BASE_PATH}/whatsapp/whatsapp.png`,
-    screenshots: ["whatsapp.png"],
-    live: "https://whatsapp.callhq.ai",
-    skills: {
-      frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.ts, PROJECT_SKILLS.tailwind],
-      backend: [PROJECT_SKILLS.node, PROJECT_SKILLS.sockerio],
-    },
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono">
-            WhatsApp integration layer for CallHQ — automate customer
-            conversations and workflows over WhatsApp Business.
-          </TypographyP>
-          <ProjectsLinks live={this.live} />
-          <SlideShow images={[`${BASE_PATH}/whatsapp/whatsapp.png`]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "orrdr",
-    category: "Commerce",
-    title: "Orrdr",
-    src: `${BASE_PATH}/orrdr/orrdr.png`,
-    screenshots: ["orrdr.png"],
-    live: "https://orrdr.com",
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [PROJECT_SKILLS.node, PROJECT_SKILLS.postgres],
-    },
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono">
-            Commerce platform for ordering and fulfillment.
-          </TypographyP>
-          <ProjectsLinks live={this.live} />
-          <SlideShow images={[`${BASE_PATH}/orrdr/orrdr.png`]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "otoma8",
-    category: "AI Platform",
-    title: "Otoma8",
-    src: `${BASE_PATH}/otoma8/otoma8.png`,
-    screenshots: ["otoma8.png"],
-    live: "https://otoma8.com",
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [
-        PROJECT_SKILLS.node,
-        PROJECT_SKILLS.python,
-        PROJECT_SKILLS.aiSDK,
-      ],
-    },
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono">
-            AI platform co-founded alongside CallHQ and Broki — building the next
-            generation of business automation tools.
-          </TypographyP>
-          <ProjectsLinks live={this.live} />
-          <SlideShow images={[`${BASE_PATH}/otoma8/otoma8.png`]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "tesorobysania",
-    category: "E-commerce",
-    title: "Tesoro by Sania",
+    id: "fraud-detection",
+    category: "Cloud & Security",
+    title: "Fraud Call Detection System",
     src: PLACEHOLDER_IMG,
     screenshots: [],
-    live: "https://tesorobysania.com",
+    live: "#",
     skills: {
       frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
+        PROJECT_SKILLS.powerbi,
       ],
-      backend: [PROJECT_SKILLS.node],
+      backend: [
+        PROJECT_SKILLS.java,
+        PROJECT_SKILLS.springboot,
+        PROJECT_SKILLS.azure,
+        PROJECT_SKILLS.postgres,
+      ],
     },
     get content() {
       return (
         <div>
           <TypographyP className="font-mono">
-            Premium e-commerce storefront for Tesoro by Sania.
+            Real-time fraud detection platform using Java Spring Boot and
+            Microsoft Azure services. Processes streaming call data via Azure
+            Event Hubs and Stream Analytics, with Power BI dashboards for
+            visualizing fraud trends and system metrics.
           </TypographyP>
+          <ul className="list-disc list-inside text-sm text-muted-foreground mt-4 space-y-1 font-mono">
+            <li>Processed streaming call data using Azure Event Hubs & Stream Analytics</li>
+            <li>Designed REST APIs with Azure SQL Database for secure storage</li>
+            <li>Built Power BI dashboards for fraud trend visualization</li>
+          </ul>
+          <ProjectsLinks live={this.live} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "cdn-implementation",
+    category: "Infrastructure",
+    title: "Content Delivery Network (CDN)",
+    src: PLACEHOLDER_IMG,
+    screenshots: [],
+    live: "#",
+    skills: {
+      frontend: [],
+      backend: [
+        PROJECT_SKILLS.java,
+        PROJECT_SKILLS.redis,
+        PROJECT_SKILLS.docker,
+      ],
+    },
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono">
+            Distributed content delivery solution designed to reduce latency and
+            improve performance. Integrated Redis caching, load balancing, and
+            optimized request routing for scalability.
+          </TypographyP>
+          <ul className="list-disc list-inside text-sm text-muted-foreground mt-4 space-y-1 font-mono">
+            <li>Integrated Redis caching to improve response times</li>
+            <li>Implemented load balancing and cache management strategies</li>
+            <li>Optimized request routing and content delivery efficiency</li>
+          </ul>
+          <ProjectsLinks live={this.live} />
+        </div>
+      );
+    },
+  },
+  {
+    id: "cicd-platform",
+    category: "DevOps",
+    title: "Cloud-Based CI/CD Automation",
+    src: PLACEHOLDER_IMG,
+    screenshots: [],
+    live: "#",
+    skills: {
+      frontend: [],
+      backend: [
+        PROJECT_SKILLS.jenkins,
+        PROJECT_SKILLS.docker,
+        PROJECT_SKILLS.kubernetes,
+      ],
+    },
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono">
+            Automated CI/CD workflows using Jenkins, Docker, and Kubernetes.
+            Streamlined application build, testing, and deployment processes to
+            improve reliability and reduce manual intervention.
+          </TypographyP>
+          <ul className="list-disc list-inside text-sm text-muted-foreground mt-4 space-y-1 font-mono">
+            <li>Built automated pipelines with Jenkins, Docker & Kubernetes</li>
+            <li>Automated build, testing, and deployment processes</li>
+            <li>Improved deployment reliability significantly</li>
+          </ul>
           <ProjectsLinks live={this.live} />
         </div>
       );

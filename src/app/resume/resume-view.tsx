@@ -7,8 +7,8 @@ import { Download, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ResumeDoodle from "./resume-doodle";
 
-// Drop the compiled PDF here: public/Akash_Malhotra_Resume.pdf
-const RESUME_PATH = "/Akash_Malhotra_Resume.pdf";
+// Drop the compiled PDF here: public/Om_Ghewade_Resume.pdf
+const RESUME_PATH = "/Om_Ghewade_Resume.pdf";
 
 export default function ResumeView() {
   return (
@@ -60,7 +60,7 @@ export default function ResumeView() {
         >
           <ResumeDoodle
             src={`${RESUME_PATH}#toolbar=0&navpanes=0&view=FitH`}
-            title="Akash Malhotra — Résumé"
+            title="Om Ghewade — Résumé"
           />
         </motion.div>
       </div>
